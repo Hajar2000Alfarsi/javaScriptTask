@@ -22,3 +22,15 @@ async function getAll(resource) {
         return [];
     }
 }
+
+async function render() {
+    const users = await getAll("users");
+
+    for(const user of users){
+        const li = document.createElement("li");
+        li.textContent = `${user.id} - ${user.name}`
+
+        list.append(li);
+    }
+}
+ render();
