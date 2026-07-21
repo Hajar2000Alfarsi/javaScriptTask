@@ -6,6 +6,13 @@ const photosList = document.getElementById("photos-list");
 const todosList = document.getElementById("todos-list");
 const usersList = document.getElementById("users-list");
 
+//serch By Id HTML element
+const form = document.getElementById("search-form");
+const resourceInput = document.getElementById("resource-input");
+const idInput = document.getElementById("id-input");
+const resultList = document.getElementById("result-list");
+
+
 //JSON Placeholder
 const Base_URL = "https://jsonplaceholder.typicode.com";
 
@@ -121,4 +128,57 @@ async function renderUser() {
  renderTodos();
  renderUser();
 
- 
+
+// Get ONE Item by ID
+async function getById(resource, id) {
+    try{
+        //send GET request
+        const response = await fetch(`${Base_URL}/${resource}/${id}`);
+
+        //convert reponse to JSON
+        const data = await response.json();
+
+        //show result in console
+        console.log(`${response} ID ${id}: `);
+        console.log(data);
+
+        return data;
+    } catch(error) {
+        console.log("Error: " + error);
+    }
+}
+
+/* 
+getById("posts", 1);
+getById("comments", 5); 
+getById("albums", 3); 
+getById("photos", 10); 
+getById("todos", 7); 
+getById("users", 5);
+*/
+
+//event listener for form
+form.addEventListener("submit", async function(event){
+    //prevent page refresh
+    event.preventDefault();
+
+    //get user input value
+    const resource = resourceInput.value;
+
+    const id = idInput.value;
+
+    //call function
+    const data = await getById(resource, id);
+
+    //Display Result
+    resultList.innerHTML = "";
+
+
+    const li = document.createElement("li");
+
+
+    li.textContent = JSON.stringify(data);
+
+
+    resultList.appendChild(li);
+})
